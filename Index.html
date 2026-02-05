@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estudio Jurídico Varela - Defensa estratégica y litigio complejo. Soluciones legales modernas para tiempos modernos.">
+    <title>Varela | Estrategia Legal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --black: #111111;
+            --white: #ffffff;
+            --blue: #0047FF; /* Azul Eléctrico */
+            --blue-dark: #0033cc;
+            --gray-light: #F3F3F3;
+            --gray-text: #555555;
+            --font-head: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { display: block; max-width: 100%; }
+        ul { list-style: none; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray-text);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-head);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--black);
+            color: var(--black);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-padding { padding: 8rem 0; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 2rem 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .logo span { color: var(--blue); }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .nav-links a:hover { color: var(--blue); }
+
+        /* --- HERO --- */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 6rem;
+            position: relative;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 5px 10px;
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-img-wrap {
+            position: relative;
+        }
+
+        .hero-img-wrap img {
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+        
+        .hero-img-wrap:hover img { filter: grayscale(0%); }
+
+        /* Blue accent bar */
+        .accent-bar {
+            position: absolute;
+            top: 20%; right: -20px;
+            width: 50%; height: 80%;
+            background-color: var(--blue);
+            z-index: -1;
+        }
+
+        /* --- STATS BAR --- */
+        .stats-bar {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            padding: 2rem 0;
+        }
+
+        .stat-item {
+            border-right: 1px solid #333;
+        }
+        .stat-item:last-child { border-right: none; }
+
+        .stat-num {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+        
+        .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-top: 10px; }
+
+        /* --- PRACTICE AREAS (Hover Reveal) --- */
+        .areas-section { background-color: var(--gray-light); }
+
+        .area-item {
+            background: var(--white);
+            padding: 3rem;
+            border-bottom: 1px solid #ddd;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .area-item:hover {
+            background-color: var(--blue);
+            color: var(--white);
+            padding-left: 4rem;
+        }
+
+        .area-item:hover h3, .area-item:hover p { color: var(--white); }
+        .area-item:hover .arrow-icon { transform: translateX(10px); color: var(--white); }
+
+        .arrow-icon {
+            font-size: 2rem;
+            color: var(--blue);
+            transition: var(--transition);
+        }
+
+        /* --- PHILOSOPHY --- */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 0;
+        }
+
+        .philo-content {
+            background: var(--blue);
+            color: var(--white);
+            padding: 6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .philo-content p { color: rgba(255,255,255,0.8); }
+
+        .philo-img {
+            background: url('https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?q=80&w=2070&auto=format&fit=crop') center/cover;
+            min-height: 500px;
+            filter: grayscale(100%);
+        }
+
+        /* --- CONTACT --- */
+        .contact-form-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gray-light);
+            border: none;
+            border-bottom: 2px solid #ddd;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: var(--blue);
+            background: #fff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--black);
+            color: #fff;
+            padding: 4rem 0;
+            border-top: 5px solid var(--blue);
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-col h4 { margin-bottom: 1.5rem; color: var(--blue); }
+        .footer-col ul li { margin-bottom: 0.5rem; color: #888; }
+        .footer-col ul li a:hover { color: var(--white); }
+
+        /* --- WHATSAPP --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--blue);
+            color: var(--white);
+            width: 60px; height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 71, 255, 0.4);
+        }
+
+        .wa-float:hover {
+            background-color: var(--black);
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            h1 { font-size: 3.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .stat-item { border-right: none; }
+            .philosophy-grid { grid-template-columns: 1fr; }
+            .philo-content { padding: 3rem; }
+            .philo-img { height: 300px; order: -1; }
+            .hero-img-wrap { order: -1; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">VARELA <span>& ASOC.</span></div>
+            <nav class="nav-links">
+                <a href="#areas">Áreas</a>
+                <a href="#filosofia">Filosofía</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <a href="https://wa.me/5491111111111" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">Consulta Urgente</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container grid-2">
+            <div class="hero-text">
+                <span class="hero-kicker">Litigios Complejos & Estrategia</span>
+                <h1>Defensa audaz para casos difíciles.</h1>
+                <p>No buscamos el camino fácil, buscamos la victoria. Asesoramiento legal de alto nivel para empresas y particulares que necesitan resultados concretos.</p>
+                <div style="margin-top: 2.5rem;">
+                    <a href="#contacto" class="btn btn-primary">Iniciar Defensa</a>
+                    <a href="#areas" class="btn btn-outline" style="margin-left: 1rem;">Nuestras Áreas</a>
+                </div>
+            </div>
+            <div class="hero-img-wrap">
+                <div class="accent-bar"></div>
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop" alt="Arquitectura moderna edificio legal">
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-num">20+</div>
+                    <div class="stat-label">Años de Litigio</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">95%</div>
+                    <div class="stat-label">Casos Favorables</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">Clientes Corporativos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">24h</div>
+                    <div class="stat-label">Respuesta Inmediata</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRACTICE AREAS -->
+    <section class="section-padding areas-section" id="areas">
+        <div class="container">
+            <h2 style="margin-bottom: 4rem;">Especialización</h2>
+            
+            <div class="area-item">
+                <div>
+                    <h3>Derecho Penal Económico</h3>
+                    <p style="margin:0;">Defensa en delitos de cuello blanco, tributarios y corporativos.</p>
+                </div>
+                <div class="arrow-icon">→</div>
+            </div>
+
+            <div class="area-item">
+                <div>
+                    <h3>Litigios Civiles & Comerciales</h3>
+                    <p style="margin:0;">Resolución de conflictos contractuales, daños y perjuicios de alta cuantía.</p>
+                </div>
+                <div class="arrow-icon">→</div>
+            </div>
+
+            <div class="area-item">
+                <div>
+                    <h3>Tecnología & Startups</h3>
+                    <p style="margin:0;">Propiedad intelectual, contratos de software y protección de datos.</p>
+                </div>
+                <div class="arrow-icon">→</div>
+            </div>
+
+            <div class="area-item">
+                <div>
+                    <h3>Derecho Laboral Empresario</h3>
+                    <p style="margin:0;">Estrategias preventivas y defensa ante demandas laborales complejas.</p>
+                </div>
+                <div class="arrow-icon">→</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy-grid" id="filosofia">
+        <div class="philo-img"></div>
+        <div class="philo-content">
+            <h2 style="color:white; border-bottom: 2px solid white; padding-bottom: 1rem; display: inline-block;">Nuestra Visión</h2>
+            <p style="font-size: 1.5rem; color: #fff; font-family: var(--font-head); margin-top: 2rem; line-height: 1.4;">"La ley es una herramienta. La estrategia es cómo la usamos."</p>
+            <p>En Varela & Asoc. creemos que un abogado moderno no es solo un conocedor de leyes, sino un estratega de negocios y un solucionador de crisis. Nos anticipamos a los problemas antes de que lleguen a tribunales, pero si llegan, estamos listos para pelear.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section-padding" id="contacto">
+        <div class="container">
+            <div class="contact-form-wrap">
+                <h2>Evaluación de Caso</h2>
+                <p>Describa brevemente su situación. Mantenemos estricta confidencialidad desde el primer contacto.</p>
+                
+                <form style="margin-top: 3rem;">
+                    <div class="grid-2" style="gap: 2rem; margin-bottom: 0;">
+                        <div class="input-group">
+                            <input type="text" placeholder="Nombre Completo">
+                        </div>
+                        <div class="input-group">
+                            <input type="text" placeholder="Empresa (Opcional)">
+                        </div>
+                    </div>
+                    <div class="grid-2" style="gap: 2rem; margin-bottom: 0;">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email">
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" placeholder="Teléfono">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <textarea rows="4" placeholder="Breve descripción del asunto legal"></textarea>
+                    </div>
+                    <a href="https://wa.me/5491111111111" class="btn btn-primary" style="width: 100%; text-align: center;">Solicitar Análisis</a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-flex">
+            <div class="footer-col" style="flex: 2;">
+                <div class="logo" style="color: #fff; margin-bottom: 1rem;">VARELA</div>
+                <p style="max-width: 300px; color: #888;">Abogacía de alto nivel para clientes que exigen excelencia.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Oficina</h4>
+                <ul>
+                    <li>Av. del Libertador 7000</li>
+                    <li>Buenos Aires, Argentina</li>
+                    <li>+54 11 4780-0000</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Aviso de Privacidad</a></li>
+                    <li><a href="#">Términos de Servicio</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #222; text-align: center; color: #444; font-size: 0.8rem;">
+            © 2024 Varela & Asociados. Powered by trescientospesos.com
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FIXED -->
+    <a href="https://wa.me/5491111111111?text=Hola,%20necesito%20asesoramiento%20legal" class="wa-float" target="_blank" aria-label="WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
